@@ -1,0 +1,72 @@
+<!-- Adam Mohamed -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="cart.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- Header -->
+  <header class="top-header">
+    <button type="button" class="back-btn" id="backBtn" aria-label="Go back">←</button>
+    <div class="header-text">
+      <h1 class="header-title">Shopping Cart</h1>
+      <span class="header-caption" id="itemCount">(0 items)</span>
+    </div>
+  </header>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" hidden></div>
+
+  <main class="cart-main">
+
+    <!-- Cart items + summary -->
+    <section id="cartContent" hidden>
+      <div class="cart-list" id="cartList"></div>
+
+      <div class="summary-card" style="margin-top:12px;">
+        <div class="summary-row"><span class="label">Subtotal</span><span class="value" id="subtotal">$0.00</span></div>
+        <div class="summary-row"><span class="label">Shipping</span><span class="value" id="shipping">Free</span></div>
+        <div class="summary-row summary-total"><span class="label">Total</span><span id="total">$0.00</span></div>
+      </div>
+
+      <a href="checkout.html" class="btn-amber" id="checkoutBtn" style="margin-top:12px;">Proceed to Checkout</a>
+    </section>
+
+    <!-- Empty state -->
+    <section class="empty-state" id="emptyState" hidden>
+      <div class="empty-icon" aria-hidden="true">🛒</div>
+      <h2>Your cart is empty</h2>
+      <p>Add some items to get started</p>
+      <div class="empty-actions">
+        <a href="index.html" class="btn-amber">Continue shopping</a>
+        <button type="button" class="btn-outline" id="restoreBtn">Restore sample items</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom navigation -->
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <a href="index.html" class="nav-item" data-tab="home">
+      <span class="nav-icon">⌂</span><span class="nav-label">Home</span>
+    </a>
+    <a href="user.html" class="nav-item" data-tab="user">
+      <span class="nav-icon">☺</span><span class="nav-label">User</span>
+    </a>
+    <a href="cart.html" class="nav-item active" data-tab="cart" aria-current="page">
+      <span class="nav-icon">🛒<span class="cart-badge" id="cartBadge">0</span></span><span class="nav-label">Cart</span>
+    </a>
+    <a href="info.html" class="nav-item" data-tab="info">
+      <span class="nav-icon">ⓘ</span><span class="nav-label">Info</span>
+    </a>
+  </nav>
+</div>
+
+<script src="cart.js"></script>
+</body>
+</html>
