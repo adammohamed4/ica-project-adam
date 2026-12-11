@@ -2,17 +2,16 @@
 // Same key the Wishlist page uses, so "Move to Cart" lands here.
 const CART_KEY = "ica_cart_items_v1";
 const MAX_QTY = 10;
-const SHIPPING_COST = 0;               // "Free" shipping, as in the Figma design
+const SHIPPING_COST = 0;               
 
-// Sample items from the Figma design. Put your photos in an "images" folder
-// with these names (or change the file names here).
+
 const DEFAULT_CART = [
   { id: "p-airpods", title: "Airpods Pro",      price: 249.99, qty: 1, image: "images/117121-airpods-free-hd-image.png" },
   { id: "p-jordans", title: "Nike Air Jordans", price: 149.99, qty: 1, image: "images/images.jpg" },
   { id: "p-tv",      title: "65 Inch Smart TV", price: 349.99, qty: 1, image: "images/images (1).jpg" }
 ];
 
-// Grey placeholder shown if an image file is missing
+
 const PLACEHOLDER_IMG =
   "data:image/svg+xml;utf8," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80">' +
@@ -48,14 +47,13 @@ function loadCart() {
   }
   if (!Array.isArray(items)) return [];
 
-  // The wishlist page seeds a placeholder "Starter Cart Item" if the cart is empty.
-  // Replace that placeholder with the real sample items.
+
   if (items.length === 1 && items[0].id === "c-init") {
     saveCart(DEFAULT_CART);
     return DEFAULT_CART.map(i => ({ ...i }));
   }
 
-  // Clean up each item, because other pages may save slightly different data
+
   return items.map(i => ({
     id: String(i.id),
     title: String(i.title || "Unnamed item"),
